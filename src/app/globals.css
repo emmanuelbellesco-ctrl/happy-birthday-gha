@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+body{
+  margin:0;
+  overflow-x:hidden;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.heart{
+  position:absolute;
+  bottom:-50px;
+  width:25px;
+  height:25px;
+  background:#ff4d88;
+  transform:rotate(45deg);
+  animation:float 10s linear infinite;
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:25px;
+  height:25px;
+  background:#ff4d88;
+  border-radius:50%;
+}
+
+.heart::before{
+  top:-12px;
+  left:0;
+}
+
+.heart::after{
+  left:-12px;
+  top:0;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(0) rotate(45deg);
+    opacity:0;
+  }
+  20%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-120vh) rotate(45deg);
+    opacity:0;
+  }
+}
+
+.delay-1000{animation-delay:1s;}
+.delay-2000{animation-delay:2s;}
+.delay-3000{animation-delay:3s;}
+.delay-4000{animation-delay:4s;}
